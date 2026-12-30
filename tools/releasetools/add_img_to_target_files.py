@@ -604,7 +604,10 @@ def CreateImage(input_dir, info_dict, what, output_file, block_list=None):
   logger.info("creating %s.img...", what)
 
   image_props = build_image.ImagePropFromGlobalDict(info_dict, what)
-  image_props["timestamp"] = FIXED_FILE_TIMESTAMP
+  # No fixed (2009) timestamp: Samsung's sensor registry builder refuses configs
+  # whose mtime is frozen to the epoch, leaving the registry empty and killing
+  # all sensors. Keep the per-file mtimes staged in target_files, the same way
+  # the product-image build does.
 
   if what == "system":
     fs_config_prefix = ""
