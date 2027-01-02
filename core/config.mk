@@ -911,7 +911,8 @@ BUILD_DATETIME_FROM_FILE := $$(cat $(BUILD_DATETIME_FILE))
 # PLATFORM_SEPOLICY_VERSION is a number of the form "YYYYMM" with "YYYYMM"
 # mapping to vFRC version.
 PLATFORM_SEPOLICY_VERSION := $(BOARD_API_LEVEL)
-BOARD_SEPOLICY_VERS := $(PLATFORM_SEPOLICY_VERSION)
+# Target vendor sepolicy at 202604 so GSIs whose platform policy is 202604 can map/compile vendor policy.
+BOARD_SEPOLICY_VERS := 202604
 .KATI_READONLY := PLATFORM_SEPOLICY_VERSION BOARD_SEPOLICY_VERS
 
 # A list of SEPolicy versions, besides PLATFORM_SEPOLICY_VERSION, that the framework supports.
